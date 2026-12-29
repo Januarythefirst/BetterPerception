@@ -1,7 +1,5 @@
-# BetterPerception (更好的感知)
+# BetterPerception
 
-> 原版感知太弱了——为了治好我的眼瞎，我决定加强感知。
->
 > *Vanilla Perception is too weak — so to cure my blindness, I buffed Perception.*
 
 A client-side mod for **SPT 5.0** that enhances the Perception skill: on top of the vanilla loot-sense (the white dot), objects in front of you inside your perception sense volume get an additional clean white outline.
