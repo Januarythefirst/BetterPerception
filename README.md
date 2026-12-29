@@ -1,6 +1,6 @@
 # BetterPerception (更好的感知)
 
-A client-side mod for **SPT 5.0** that upgrades the Perception skill's loot-sense: instead of the tiny vanilla "white dot", objects near the center of your view get a clean white outline.
+A client-side mod for **SPT 5.0** that enhances the Perception skill: on top of the vanilla loot-sense (the white dot), objects in front of you inside your perception sense volume get an additional clean white outline.
 
 > **Beta** — expect rough edges.
 
@@ -8,10 +8,10 @@ A client-side mod for **SPT 5.0** that upgrades the Perception skill's loot-sens
 
 The vanilla Perception skill feeds a hidden "loot sense": a small sphere travels a short distance in front of your eyes, and when it brushes a loot container or loose item the game shows a white dot in the middle of the screen. In vanilla the numbers are tiny — at Perception 40 the sphere is only **0.18 m** in radius and reaches **1.5 m** ahead.
 
-BetterPerception takes that exact sense shape (from the game's own `InteractionRaycast` logic) and makes it usable:
+BetterPerception builds on that exact sense shape (from the game's own `InteractionRaycast` logic) and adds an outline effect on top of it (the vanilla white dot is left untouched):
 
-- **Same shape, bigger** — the vanilla sense volume is multiplied by a configurable factor (default **1.35×**). The sphere radius scales with your Perception skill (`0.1 × (1 + skill bonus)`), and the Perception elite bonus switches to the much larger elite sense (1.1 m / 2.35 m).
-- **White outline instead of a white dot** — the single best candidate inside the sense volume is outlined with the game's native outline renderer (the same screen-space outline shader the game uses elsewhere). No model edits, no material changes — the object itself stays untouched.
+- **Same shape, bigger** — the sense volume is multiplied by a configurable factor (default **1.35×**). The sphere radius scales with your Perception skill (`0.1 × (1 + skill bonus)`), and the Perception elite bonus switches to the much larger elite sense (1.1 m / 2.35 m).
+- **White outline added on top** — the single best candidate inside the sense volume is outlined with the game's native outline renderer (the same screen-space outline shader the game uses elsewhere). No model edits, no material changes — the object itself stays untouched.
 - **One target at a time** — candidates are containers and loose items inside the sense volume; the one closest to the center of your screen wins (with a small hysteresis so it does not flicker between two nearby objects).
 - **What you'd actually pick up wins** — when the game already shows a pickup / open prompt for a lootable object, that exact object gets the outline.
 - **No outline through walls** — line-of-sight is checked against the game's obstruction mask (can be turned off).
